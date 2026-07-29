@@ -3,6 +3,10 @@
 **Pengine::GL** is a lightweight, cross‑platform OpenGL function loader for C++.  
 It defines function pointers for all core OpenGL functions (up to the version you target) and common extensions, then loads them at runtime using the platform’s native API.
 
+<p align="center">
+    <img src="./logo.png" alt="GLBox Logo" width="220">
+</p>
+
 - **Windows** – uses `wglGetProcAddress`
 - **Unix** – uses `glXGetProcAddress` (only tested on ubuntu linux)
 
