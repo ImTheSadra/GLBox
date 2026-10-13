@@ -78,6 +78,11 @@ namespace Pengine::GL {
     using PFNGLUNIFORM4IPROC = void (APIENTRY *)(GLint location, GLint v0, GLint v1, GLint v2, GLint v3);
     using PFNGLGETINTEGERVPROC = void (APIENTRY *)(GLenum pname, GLint *data);
 
+    using PFNEGLQUERYDEVICESEXTPROC = EGLBoolean (EGLAPIENTRYP)(EGLint max_devices, EGLDeviceEXT* devices, EGLint* num_devices);
+    using PFNEGLQUERYDEVICESTRINGEXTPROC = const char* (EGLAPIENTRYP)(EGLDeviceEXT device, EGLint name);
+    using PFNEGLGETPLATFORMDISPLAYEXTPROC = EGLDisplay (EGLAPIENTRYP)(EGLenum platform, void* native_display, const EGLAttrib* attrib_list);
+
+
 #define GL_CORE_FUNCTIONS_LIST \
     X(GLDRAWARRAYS, DrawArrays, "glDrawArrays") \
     X(GLDRAWELEMENTS, DrawElements, "glDrawElements") \
@@ -97,9 +102,15 @@ namespace Pengine::GL {
     X(GLUNIFORM4I, Uniform4i, "glUniform4i") \
     X(GLGETINTEGERV, GetIntegerv, "glGetIntegerv")
 
+#define EGL_DEVICE_FUNCTIONS_LIST \
+    X(EGLQUERYDEVICESEXT, QueryDevicesEXT, "eglQueryDevicesEXT") \
+    X(EGLQUERYDEVICESTRINGEXT, QueryDeviceStringEXT, "eglQueryDeviceStringEXT") \
+    X(EGLGETPLATFORMDISPLAYEXT, GetPlatformDisplayEXT, "eglGetPlatformDisplayEXT")
+
 #define X(type, name, str) extern PFN_OF(type) name;
     GL_FUNCTIONS_LIST
     GL_CORE_FUNCTIONS_LIST
+    EGL_DEVICE_FUNCTIONS_LIST
 #undef X
 
     extern bool loaded;

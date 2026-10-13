@@ -23,6 +23,9 @@
 #include <dlfcn.h>
 #endif
 
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
+
 namespace Pengine::GL {
 
     #define PFN_OF(x) PFN##x##PROC
