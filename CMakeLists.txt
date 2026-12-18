@@ -14,6 +14,8 @@ target_sources(GLBox
         Source/glbox_head.h
         Source/textures.h
         Source/uniforms.h
+        Source/glbox_debug.h
+        Source/debug.cpp
 )
 
 target_include_directories(GLBox
@@ -54,5 +56,13 @@ install(FILES
     Source/glbox_head.h
     Source/textures.h
     Source/uniforms.h
+    Source/glbox_debug.h
     DESTINATION include/GLBox
+)
+
+target_compile_definitions(GLBox PRIVATE
+    $<$<CONFIG:Debug>:_DEBUG>
+    $<$<CONFIG:Release>:NDEBUG>
+    $<$<CONFIG:RelWithDebInfo>:NDEBUG>
+    $<$<CONFIG:MinSizeRel>:NDEBUG>
 )

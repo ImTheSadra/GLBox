@@ -2,6 +2,7 @@
 #include "glbox_head.h"
 #include "uniforms.h"
 #include "textures.h"
+#include "glbox_debug.h"
 
 #define GL_FUNCTIONS_LIST \
     X(GLCREATESHADER, CreateShader, "glCreateShader") \
